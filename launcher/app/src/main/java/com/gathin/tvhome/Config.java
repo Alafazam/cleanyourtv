@@ -205,6 +205,21 @@ final class Config {
     final boolean restoreKeyServices;
     /** Whether themes may show a wallpaper (config.json, wallpaper). */
     final boolean wallpaperEnabled;
+    /**
+     * The shared wallpaper folder (config.xml / theme wallpaper_folder), or null when off. Set by load() after the
+     * constructor; Home watches it for new or removed pictures.
+     */
+    File wallpaperFolder;
+    /**
+     * Prayer times on Home, the Prayer Times tile and (with {@link #dreamPrayer}) the screensaver: where and how they
+     * are calculated, or null when prayer_times is off or the place is invalid. Set by load() after the constructor,
+     * like the fields below.
+     */
+    PrayerTimes.Place prayerPlace;
+    boolean prayerTimes;
+    /** Days added to the Hijri date (Umm al-Qura) to match the local moon sighting. */
+    int hijriOffsetDays;
+    boolean dreamPrayer;
     /** Full-screen picture behind the launcher, or null for the plain colour. */
     final File wallpaper;
     /** Rotating theme images, or the single wallpaper when no collection is configured. */
@@ -511,6 +526,17 @@ final class Config {
         boolean handleViewInputs = res.getBoolean(R.bool.handle_view_inputs);
         List<String> appKeys = new ArrayList<>(Arrays.asList(res.getStringArray(R.array.app_keys)));
         String stockHomeRedirect = res.getString(R.string.stock_home_redirect).trim();
+        String wallpaperFolderPath = res.getString(R.string.wallpaper_folder).trim();
+        boolean prayer = res.getBoolean(R.bool.prayer_times);
+        String prayerCity = res.getString(R.string.prayer_city).trim();
+        String prayerLat = res.getString(R.string.prayer_latitude).trim();
+        String prayerLon = res.getString(R.string.prayer_longitude).trim();
+        String prayerZone = res.getString(R.string.prayer_timezone).trim();
+        int fajrAngle = res.getInteger(R.integer.prayer_fajr_angle);
+        int ishaAngle = res.getInteger(R.integer.prayer_isha_angle);
+        int asrFactor = res.getInteger(R.integer.prayer_asr_factor);
+        int hijriOffset = res.getInteger(R.integer.hijri_offset_days);
+        boolean dreamPrayer = res.getBoolean(R.bool.dream_prayer);
         boolean cinematic = res.getBoolean(R.bool.cinematic_home);
         boolean ambientGlow = res.getBoolean(R.bool.ambient_glow);
         boolean appGlow = res.getBoolean(R.bool.app_glow);
@@ -628,6 +654,17 @@ final class Config {
             handleViewInputs = bool(json, "handle_view_inputs", handleViewInputs);
             appKeys = stringList(json, "app_keys", appKeys);
             stockHomeRedirect = string(json, "stock_home_redirect", stockHomeRedirect);
+            wallpaperFolderPath = string(json, "wallpaper_folder", wallpaperFolderPath).trim();
+            prayer = bool(json, "prayer_times", prayer);
+            prayerCity = string(json, "prayer_city", prayerCity);
+            prayerLat = string(json, "prayer_latitude", prayerLat);
+            prayerLon = string(json, "prayer_longitude", prayerLon);
+            prayerZone = string(json, "prayer_timezone", prayerZone);
+            fajrAngle = integer(json, "prayer_fajr_angle", fajrAngle, 10, 25);
+            ishaAngle = integer(json, "prayer_isha_angle", ishaAngle, 10, 25);
+            asrFactor = integer(json, "prayer_asr_factor", asrFactor, 1, 2);
+            hijriOffset = integer(json, "hijri_offset_days", hijriOffset, -3, 3);
+            dreamPrayer = bool(json, "dream_prayer", dreamPrayer);
             cinematic = bool(json, "cinematic_home", cinematic);
             ambientGlow = bool(json, "ambient_glow", ambientGlow);
             appGlow = bool(json, "app_glow", appGlow);
@@ -697,7 +734,12 @@ final class Config {
         // An unknown order must not silently change how an existing collection rotates.
         if (!WallpaperRotation.validOrder(wallpaperOrder)) wallpaperOrder = WallpaperRotation.ORDER_SHUFFLE;
         List<File> wallpapers = new ArrayList<>();
-        if (rotationMinutes > 0 && dir != null && wallpaperEnabled) {
+        File wallpaperFolder = wallpaperFolderPath.isEmpty() ? null : new File(wallpaperFolderPath);
+        // The shared folder's pictures come first; an empty or unreadable folder falls back to the theme's.
+        if (rotationMinutes > 0 && wallpaperFolder != null && wallpaperEnabled) {
+            wallpapers.addAll(WallpaperRotation.images(wallpaperFolder));
+        }
+        if (wallpapers.isEmpty() && rotationMinutes > 0 && dir != null && wallpaperEnabled) {
             wallpapers.addAll(WallpaperRotation.images(new File(dir, "wallpapers")));
         }
         if (wallpapers.isEmpty() && wallpaper != null) wallpapers.add(wallpaper);
@@ -717,7 +759,7 @@ final class Config {
         Festival festival = json == null ? Festival.NONE : Festival.parse(festivalName(json),
                 string(json, "festival_until", ""), string(json, "greeting", ""), string(json, "accent_color", ""));
 
-        return new Config(dock, fillDock, hidden, libraryApps, libraryExcludedApps, liveTv, liveTvAction, liveTvInputId, packageMap(launchActions), packageMap(appLabels),
+        Config config = new Config(dock, fillDock, hidden, libraryApps, libraryExcludedApps, liveTv, liveTvAction, liveTvInputId, packageMap(launchActions), packageMap(appLabels),
                 packageMap(appBanners), panelService, panelAction, panelExtra, coocaaSources, inputAction, inputSources, inputUriScheme, Math.max(1, columns),
                 Math.max(0, rowsBelow), animations, advancedEffects, shamsi, greetingName, moduleCards, reducedMotion, bootToLiveTv,
                 openOnStartChoice, dockTitle, dockRow, topMenu, launcherSettingsButton, reorderButton, showNetworkPill, showInputsPill,
@@ -733,6 +775,14 @@ final class Config {
                 dateBelowClock, vpnPill, locale, powerOnHomeAlways, inputsConnectedOnly, inputsCecStateOnly,
                 Math.max(0, Math.min(600, openOnStartNetworkWait)), openOnStartOnWake, iconOnlyVpn, clockFormat, backOpensClock, glowSnap,
                 settingsKeyClearTask);
+        config.wallpaperFolder = rotationMinutes > 0 && wallpaperEnabled ? wallpaperFolder : null;
+        config.prayerPlace = prayer
+                ? PrayerTimes.Place.parse(prayerCity, prayerLat, prayerLon, prayerZone, fajrAngle, ishaAngle, asrFactor)
+                : null;
+        config.prayerTimes = config.prayerPlace != null;
+        config.hijriOffsetDays = hijriOffset;
+        config.dreamPrayer = dreamPrayer && config.prayerPlace != null;
+        return config;
     }
 
     /**

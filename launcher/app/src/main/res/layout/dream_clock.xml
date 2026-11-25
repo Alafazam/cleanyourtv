@@ -61,5 +61,18 @@
             android:fontFamily="@string/font_regular"
             android:letterSpacing="0.14"
             android:textAllCaps="true" />
+        <!-- Current and next prayer (config.xml dream_prayer), set by ClockDream; drifts with the clock. -->
+        <TextView
+            android:id="@+id/dreamPrayer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="10dp"
+            android:singleLine="true"
+            android:textColor="#CCFFE8B8"
+            android:textSize="15sp"
+            android:fontFamily="@string/font_regular"
+            android:letterSpacing="0.04"
+            android:visibility="gone" />
     </LinearLayout>
 </FrameLayout>

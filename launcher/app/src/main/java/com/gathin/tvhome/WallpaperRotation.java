@@ -35,6 +35,31 @@ final class WallpaperRotation {
         return result;
     }
 
+    /** Names plus sizes: enough to notice a different collection without hashing every image. */
+    static String collectionKey(List<File> images) {
+        StringBuilder key = new StringBuilder();
+        for (File file : images) key.append(file.getName()).append(':').append(file.length()).append(';');
+        return key.toString();
+    }
+
+    /**
+     * The newest picture (by file time) whose name is not in {@code previousKey}, a {@link #collectionKey} of the
+     * collection before; null when nothing was added. A picture a phone app just sent shows first.
+     */
+    static File newestAdded(List<File> images, String previousKey) {
+        java.util.Set<String> before = new java.util.HashSet<>();
+        for (String entry : previousKey.split(";")) {
+            int colon = entry.lastIndexOf(':');
+            if (colon > 0) before.add(entry.substring(0, colon));
+        }
+        File newest = null;
+        for (File image : images) {
+            if (before.contains(image.getName())) continue;
+            if (newest == null || image.lastModified() > newest.lastModified()) newest = image;
+        }
+        return newest;
+    }
+
     static File find(List<File> images, String name) {
         for (File image : images) if (image.getName().equals(name)) return image;
         return null;

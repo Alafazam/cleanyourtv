@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src 'self' file: data:; font-src data:">
+<title>TCL launcher: wallpaper folder, prayer times and two new banners</title>
+<style>
+:root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code: #f6f8fa; --link: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --code: #151b23; --link: #4493f8; }
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+nav { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line);
+      padding: .5rem 1rem; font-size: .9rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+section { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1rem; }
+section:first-of-type { border-top: 0; margin-top: 0; }
+.file { color: var(--muted); font-size: .8rem; font-family: ui-monospace, monospace; }
+a { color: var(--link); }
+code, pre { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background: var(--code); border-radius: 6px; }
+code { padding: .1em .35em; }
+pre { padding: .8rem 1rem; overflow-x: auto; }
+pre code { padding: 0; background: none; }
+pre.mermaid { background: #ffffff; color: #1f2328; border: 1px solid var(--line); text-align: center; }
+table { border-collapse: collapse; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .35rem .7rem; text-align: left; }
+img { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+li.task { list-style: none; margin-left: -1.3rem; }
+figure { margin: 1.5rem 0; }
+figcaption { color: var(--muted); font-size: .85rem; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" integrity="sha384-rbtjAdnIQE/aQJGEgXrVUlMibdfTSa4PQju4HDhN3sR2PmaKFzhEafuePsl9H/9I" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav><a href="#spec">spec.md</a><a href="#tasks">tasks.md</a><a href="#checks">checks.md</a><a href="#images">images</a></nav>
+<main>
+<section id="spec"><div class="file">spec.md</div>
+<h1>TCL launcher: wallpaper folder, prayer times and two new banners</h1>
+<p>Status: done</p>
+<h2>Why</h2>
+<p>On the TCL "Percee TV" (Delhi), the family wants to add wallpapers from a phone, see namaz times on Home, and have cleaner tiles for Live TV and Media Center. The Mi TV fork has the wallpaper folder and the prayer times, but it lacks the Home redirect that this TCL needs, so these parts move onto the upstream launcher that runs on the TCL.</p>
+<h2>Requirements</h2>
+<ul><li><strong>R1 Wallpaper folder.</strong> Home shows the pictures in <code>/sdcard/Wallpapers</code>, a new one every 3 minutes, in file-name order. When the folder is empty or cannot be read, Home shows the theme's pictures, as now.</li><li><strong>R2 Add from a phone.</strong> A picture that a phone app puts into <code>/sdcard/Wallpapers</code> joins the set with no computer and no rebuild. When a new picture is found, then the next Home start shows it first.</li><li><strong>R3 Prayer times, Delhi.</strong> Calculated on the TV, no internet: 28.6139 N, 77.2090 E, Asia/Kolkata, Karachi method (Fajr and Isha 18°), Hanafi Asr. Each time is within 2 minutes of a published Delhi timetable for the same method.<ul><li>Home: a line under the clock with the current and next prayer and a countdown.</li><li>A "Prayer Times" tile at the end of the grid opens the full day (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha), with the next prayer highlighted and the Hijri date.</li><li>The clock screensaver shows the same line under its clock.</li></ul></li><li><strong>R4 Smaller prayer text.</strong> The prayer line and the prayer cards use about 85% of the Mi TV text size. The clock, greeting and date stay as now.</li><li><strong>R5 New banners.</strong> Live TV (<code>com.tcl.tv</code>) and Media Center (<code>com.tcl.ui_mediaCenter</code>) tiles show new, original banners in the launcher's style instead of TCL's red art. The other apps keep their own banners.</li><li><strong>R6 Nothing else changes.</strong> The 7-app dock, Home redirect, Home at power-on, Inputs, the hidden T-Channel tile and the transparent dock stay as they are.</li><li><strong>R7 Tests.</strong> <code>./gradlew testReleaseUnitTest</code> passes, with the ported prayer tests and a Delhi reference day.</li></ul>
+<h2>Design</h2>
+<p>The wallpaper folder and the prayer times are the Mi TV fork's code (<code>../cleanyourtv</code>, branch <code>axso2-launcher</code>), moved onto upstream's launcher. Where upstream already has a part (rotation, captions, timer), the port reuses upstream's part. The fork's Wallpaper tile and picker are not ported.</p>
+<pre class="mermaid">flowchart LR
+  Phone[&quot;Phone app&lt;br/&gt;(Send Files to TV)&quot;] --&gt;|writes| Folder[&quot;/sdcard/Wallpapers&quot;]
+  Folder --&gt;|pictures| Config[&quot;Config.wallpapers&quot;]
+  Theme[&quot;theme wallpapers/&quot;] --&gt;|fallback when folder is empty| Config
+  Config --&gt; Player[&quot;WallpaperPlayer&lt;br/&gt;(upstream rotation, 3 min)&quot;]
+  Prayer[&quot;PrayerTimes&lt;br/&gt;(pure maths, Delhi)&quot;] --&gt; Line[&quot;Home line&quot;] &amp; Panel[&quot;Prayer Times tile&quot;] &amp; Dream[&quot;Clock screensaver&quot;]</pre>
+<p><strong>Wallpaper folder:</strong></p>
+<ul><li><code>config.xml</code>, <code>Config.java</code>: new <code>wallpaper_folder</code> (string, empty = off; theme key of the same name). When it is set and holds pictures, <code>Config.wallpapers</code> comes from it through upstream's <code>WallpaperRotation.images()</code> (already caps 100 pictures and 10 MB each). Otherwise it comes from the theme, as now. A <code>captions.txt</code> in the folder works as in the theme.</li><li><code>WallpaperPlayer.java</code>: when the collection changes, start from the newest picture by file time instead of the first one (R2).</li><li><code>AndroidManifest.xml</code>: <code>READ_EXTERNAL_STORAGE</code>, granted by <code>tcl/build-and-install.sh</code> with <code>pm grant</code>.</li></ul>
+<p><strong>Prayer times (ported, then resized):</strong> <code>PrayerTimes.java</code> (pure, unit-tested), <code>PrayerUi.java</code>, <code>PrayerTimesActivity.java</code>, <code>prayer_panel.xml</code>, <code>item_prayer_card.xml</code>, <code>activity_prayer_times.xml</code>, the icons and backgrounds, the <code>prayer_*</code> config keys and strings, the Home line in <code>activity_main.xml</code> / <code>MainActivity.java</code>, the line in the clock screensaver, and a <code>PRAYER</code> tile kind in <code>AppAdapter.java</code>. Text sizes in the new layouts go to about 85% (R4).</p>
+<p><strong>Banners:</strong> two new vector drawables, <code>banner_livetv_tcl.xml</code> and <code>banner_media.xml</code>, 320x180 like <code>banner_tv</code>: a dark gradient field with a white line glyph (a TV, and a USB stick with a play mark). The theme maps them with <code>app_banners</code>. No Java change.</p>
+<p><strong>TCL settings:</strong> <code>config.xml</code> sets <code>wallpaper_folder=/sdcard/Wallpapers</code> and the Delhi <code>prayer_*</code> values. The 6 current pictures move into <code>/sdcard/Wallpapers</code>; the theme keeps the 3 scene pictures as the fallback.</p>
+<h2>Verification</h2>
+<table><thead><tr><th>Req</th><th>Check</th></tr></thead><tbody><tr><td>R1</td><td>Screenshot of Home with a folder picture; empty the folder → a theme picture shows.</td></tr><tr><td>R2</td><td><code>adb push</code> a new picture (stands in for the phone app), press Home → it shows first. Then the family sends one with Send Files to TV.</td></tr><tr><td>R3</td><td>Unit test: Delhi on a fixed date against a published Karachi/Hanafi timetable, ±2 min. Screenshots of the Home line, the tile and the screensaver.</td></tr><tr><td>R4</td><td>Layout values in the diff; screenshot.</td></tr><tr><td>R5</td><td>Screenshot of the dock.</td></tr><tr><td>R6</td><td>Screenshots of dock and Inputs; <code>dumpsys accessibility</code> lists HomeKeyService; reboot → Home.</td></tr><tr><td>R7</td><td><code>./gradlew testReleaseUnitTest</code> output in <code>checks.md</code>.</td></tr></tbody></table>
+<p>Evidence screenshots use the scene pictures, not the family photos.</p>
+<h2>Security review</h2>
+<p>The <code>spec-security-review</code> skill is not installed in this environment; this review was done by hand.</p>
+<ol><li><strong>Shared folder is writable by other apps.</strong> Any app with storage access can put files in <code>/sdcard/Wallpapers</code>. The launcher only decodes them with Android's <code>BitmapFactory</code>, bounded to the screen size, with upstream's 100-file and 10 MB limits. Accepted.</li><li><strong>New permission.</strong> The launcher gets <code>READ_EXTERNAL_STORAGE</code> only (no write, no delete). This keeps the branch a personal fork: upstream does not take new launcher permissions.</li><li><strong>Send Files to TV</strong> is a third-party Play Store app that receives files over the home Wi-Fi. Anyone on that Wi-Fi with the app could send a picture. Accepted by the owner for a home network; uninstall it to remove the path.</li><li><strong>No network use, no secrets.</strong> Prayer times and the Hijri date are computed on the TV. The coordinates are city-level, not a home address.</li><li><strong>Family photos</strong> stay out of git and out of the evidence folder (<code>tcl/theme/</code> is outside the repo).</li><li><strong>ADB</strong> is open while this is built and tested; it is closed at the end (README steps, port 5555 checked closed).</li></ol>
+<p>Findings: 6, none open.</p>
+<p>Assumptions: the Hijri date uses Android's Umm al-Qura calendar with offset 0 (<code>hijri_offset_days</code> fixes a one-day difference). Send Files to TV can save into a chosen folder; if not, a file manager moves pictures to <code>Wallpapers</code>.</p></section>
+<section id="tasks"><div class="file">tasks.md</div>
+<h1>Tasks</h1>
+<p>In order: T1–T4 all touch the launcher module.</p>
+<ul><li class="task"><input type="checkbox" disabled checked> T1 <code>wallpaper_folder</code> in <code>config.xml</code> / <code>Config.java</code> (folder first, theme fallback); newest-new-picture start in <code>WallpaperPlayer</code>; Home rebuilds when the folder changes; <code>READ_EXTERNAL_STORAGE</code>. Check: build, unit test; R1, R2.</li><li class="task"><input type="checkbox" disabled checked> T2 Port prayer times (<code>PrayerTimes</code>, <code>PrayerUi</code>, <code>PrayerTimesActivity</code>, layouts, icons, keys, strings, Home line, screensaver line, <code>PRAYER</code> tile), text at about 85%. Check: <code>PrayerTimesTest</code> + Delhi reference days; R3, R4.</li><li class="task"><input type="checkbox" disabled checked> T3 Banners <code>banner_livetv_tcl.xml</code>, <code>banner_media.xml</code> (+ <code>ic_media_folder.xml</code>); theme <code>app_banners</code>. Check: build; R5.</li><li class="task"><input type="checkbox" disabled checked> T4 TCL settings (Delhi, folder); <code>tcl/build-and-install.sh</code> grants the permission. Check: <code>./gradlew testReleaseUnitTest lintRelease assembleRelease</code>; R7.</li><li class="task"><input type="checkbox" disabled checked> T5 Install on the TV, move the 6 pictures to <code>/sdcard/Wallpapers</code>, theme keeps the 3 scenes. Check: screenshots for R1–R6.</li><li class="task"><input type="checkbox" disabled> T6 Install Send Files to TV; the family sends one picture. Skipped by the owner (2026-11-25).</li><li class="task"><input type="checkbox" disabled checked> T7 Update <code>tcl/README.md</code>, <code>checks.md</code>, <code>Status: done</code>, <code>spec.html</code>.</li></ul></section>
+<section id="checks"><div class="file">checks.md</div>
+<h1>Checks</h1>
+<p>TV: TCL "Percee TV" (tcl_eu, mt5891), Android 8.0, firmware V8-T658T01-LF1V570. Mac build: JDK 17, SDK 34.</p>
+<table><thead><tr><th>Req</th><th>Check</th><th>Command</th><th>Result</th></tr></thead><tbody><tr><td>R7</td><td>Unit tests</td><td><code>./gradlew --no-daemon testReleaseUnitTest lintRelease assembleRelease</code></td><td>Pass: 46 suites, 343 tests, 0 failures; lint 0 errors; BUILD SUCCESSFUL.</td></tr><tr><td>R7</td><td>Rotation tests</td><td><code>testReleaseUnitTest --tests WallpaperRotationTest</code></td><td>Pass: 11 tests (2 new: <code>newestAddedIsTheNewestPictureNotInThePreviousCollection</code>, <code>collectionKeyChangesWithNameOrSize</code>).</td></tr><tr><td>R3</td><td>Delhi timetable</td><td><code>PrayerTimesTest.matchesTheDelhiTimetable</code> against api.aladhan.com (lat 28.6139, lon 77.2090, method 1, school 1) for 2026-06-21 and 2026-11-25</td><td>Pass: every time within 1 minute (spec allows 2).</td></tr><tr><td>R1</td><td>Folder pictures on Home</td><td>6 pictures pushed to <code>/sdcard/Wallpapers</code>, Home pressed</td><td>Pass: a folder picture shows; logcat <code>TvHome.Wallpaper: wallpaper collection changed, newest added: ...</code>. Screenshot not kept here (family photo).</td></tr><tr><td>R2</td><td>New picture shows first</td><td><code>adb push zz-test-dunes.jpg /sdcard/Wallpapers/</code>, Home</td><td>Pass: logcat <code>TvHome.Main: wallpaper folder changed, rebuilding Home</code> then <code>newest added: zz-test-dunes.jpg</code>; screenshot <code>home-new-picture.png</code>. Test picture removed afterwards. Phone app (Send Files to TV) not tested: skipped by the owner.</td></tr><tr><td>R3</td><td>Home line</td><td>screenshot</td><td>Pass: "Now Isha 6:47 pm · Next Fajr 5:29 am, in 9 h 10 min" (<code>home-new-picture.png</code>).</td></tr><tr><td>R3</td><td>Prayer Times tile</td><td>DPAD_DOWN, DPAD_CENTER</td><td>Pass: six cards, Fajr 5:29 am … Isha 6:47 pm, next highlighted, "15 Jumada al-Akhirah 1448 AH". Screenshot not kept (family photo behind).</td></tr><tr><td>R3</td><td>Screensaver line</td><td><code>am start -n com.android.systemui/.Somnambulator</code></td><td>Not shown: the TV's screensaver is Google's Ambient mode (<code>com.google.android.backdrop/.Backdrop</code>), not the launcher's Clock. The owner can choose Clock in Settings; not verified on screen.</td></tr><tr><td>R4</td><td>Smaller prayer text</td><td>layout diff</td><td>Pass: Home line 14sp (fork 16), panel 34/13/11sp (fork 40/15/13/12), cards 20/15/11sp (fork 24/18/13).</td></tr><tr><td>R5</td><td>New banners</td><td>screenshot</td><td>Pass: indigo Live TV and teal Media tiles (<code>home-new-picture.png</code>).</td></tr><tr><td>R6</td><td>Nothing else changed</td><td>screenshot, <code>settings get secure enabled_accessibility_services</code></td><td>Pass: dock order and transparent dock unchanged, T-Channel hidden, Home button helper <code>com.gathin.tvhome/.HomeKeyService</code> enabled. Real-remote Home press and power-on Home not checked by the owner yet.</td></tr><tr><td>—</td><td>APK size</td><td><code>stat -f %z app-release.apk</code></td><td>607,985 B, against 589,465 B before this change (+18.5 KB). Over upstream's 589,824 B PR gate: this branch is a personal build, not an upstream PR.</td></tr></tbody></table></section>
+<section id="images"><div class="file">images</div>
+<figure><img src="home-new-picture.png" alt="home-new-picture.png"><figcaption>home-new-picture.png</figcaption></figure></section>
+</main>
+</body>
+</html>

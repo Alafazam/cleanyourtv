@@ -256,6 +256,31 @@
          straight back here. A theme's config.json can set it too. Leave empty to omit. -->
     <string name="stock_home_redirect" translatable="false">com.google.android.tvlauncher</string>
 
+    <!-- A shared folder of wallpapers that a phone app can fill (Send Files to TV), e.g. /sdcard/Wallpapers. While it
+         holds pictures, the rotation (wallpaper_rotation_minutes) plays them instead of the theme's wallpapers/; a
+         new picture shows first, the next time Home comes up. Needs READ_EXTERNAL_STORAGE (pm grant). A theme's
+         config.json can set it too. Empty: off. -->
+    <string name="wallpaper_folder" translatable="false">/sdcard/Wallpapers</string>
+
+    <!-- Prayer times, calculated on the TV with no network (PrayerTimes): the current and next prayer on Home, a
+         Prayer Times tile with the full day, and the line in the Clock screensaver. false hides all three. A theme's
+         config.json can set each key too. -->
+    <bool name="prayer_times">true</bool>
+    <string name="prayer_city" translatable="false">Delhi</string>
+    <string name="prayer_latitude" translatable="false">28.6139</string>
+    <string name="prayer_longitude" translatable="false">77.2090</string>
+    <!-- Empty uses the TV's own time zone. -->
+    <string name="prayer_timezone" translatable="false">Asia/Kolkata</string>
+    <!-- Sun angle below the horizon for Fajr and Isha: 18 and 18 is the Karachi method, common in India. -->
+    <integer name="prayer_fajr_angle">18</integer>
+    <integer name="prayer_isha_angle">18</integer>
+    <!-- Asr shadow length: 1 Shafi'i, Maliki, Hanbali; 2 Hanafi. -->
+    <integer name="prayer_asr_factor">2</integer>
+    <!-- Days added to the Hijri date (Umm al-Qura) to match local moon sighting, e.g. -1. -->
+    <integer name="hijri_offset_days">0</integer>
+    <!-- Show the prayer line in the Clock screensaver. -->
+    <bool name="dream_prayer">true</bool>
+
     <!-- For TVs whose firmware opens the Live TV app (live_tv_package) by itself at every power-on, with no setting
          to change it (Changhong / Homwee boards start com.mediatek.wwtv.tvcenter from its own boot receiver, which
          adb cannot disable on Android 14). While nobody has pressed a key yet after boot or after the screen turns

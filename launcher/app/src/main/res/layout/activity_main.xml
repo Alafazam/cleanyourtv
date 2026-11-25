@@ -322,6 +322,30 @@
                 android:focusable="false"
                 android:visibility="gone" />
 
+            <!-- Current and next prayer with a countdown (config.xml prayer_times), in a frosted glass pill under
+                 the clock, so it never pushes the buttons down or gets cut off. -->
+            <TextView
+                android:id="@+id/prayerLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/leftBlock"
+                android:layout_alignStart="@id/leftBlock"
+                android:layout_marginTop="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:background="@drawable/prayer_pill_bg"
+                android:gravity="left"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:textColor="#FFFFE8B8"
+                android:textSize="14sp"
+                android:fontFamily="@string/font_regular"
+                android:letterSpacing="0.02"
+                android:focusable="false"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:id="@+id/topButtons"
                 android:layout_width="wrap_content"

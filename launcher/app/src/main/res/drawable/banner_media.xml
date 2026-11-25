@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Banner for a USB media player tile (theme app_banners): a deep teal field with a folder and play mark. Used on
+     the TCL Percee TV for com.tcl.ui_mediaCenter in place of its red cube. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="320dp" android:height="180dp">
+        <shape android:shape="rectangle">
+            <gradient android:angle="315" android:startColor="#FF1F6F78" android:endColor="#FF0C2A33" />
+        </shape>
+    </item>
+    <item android:width="80dp" android:height="80dp" android:gravity="center"
+        android:drawable="@drawable/ic_media_folder" />
+</layer-list>

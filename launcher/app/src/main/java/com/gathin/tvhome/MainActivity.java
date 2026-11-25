@@ -52,6 +52,7 @@ import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -145,6 +146,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private RecyclerView grid;
     private FrameLayout root;
     private WallpaperPlayer wallpaperPlayer;
+    private static final String TAG = "TvHome.Main";
+    /** The shared wallpaper folder (Config.wallpaperFolder) and its collection key when Home was built, or null/"". */
+    private File wallpaperFolder;
+    private String wallpaperFolderKey = "";
+    /** Settings for the prayer line under the clock; the line is gone when prayer times are off. */
+    private Config prayerConfig;
+    private TextView prayerLine;
     private GlassView glass;
     private View ambient;
     private TextView heroName;
@@ -440,6 +448,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         @Override
         public void run() {
             updateGreeting();
+            updatePrayerLine();
             updatePanel();
             // The pill follows the network callbacks and each return to Home; only the festive light follows the
             // signal level, so only it needs this minute's binder calls (about 7 ms on the UI thread).
@@ -513,6 +522,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // the theme's background, so launch looks the same.
         getWindow().setBackgroundDrawable(null);
         wallpaperPlayer = new WallpaperPlayer(this, root, cfg);
+        prayerConfig = cfg;
+        prayerLine = findViewById(R.id.prayerLine);
+        prayerLine.setVisibility(cfg.prayerTimes ? View.VISIBLE : View.GONE);
+        wallpaperFolder = cfg.wallpaperFolder;
+        wallpaperFolderKey = wallpaperFolder == null ? ""
+                : WallpaperRotation.collectionKey(WallpaperRotation.images(wallpaperFolder));
         sky = findViewById(R.id.sky);
         sky.setIntensity(cfg.skyIntensity);
         glass = findViewById(R.id.glass);
@@ -1115,6 +1130,14 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             recreate();
             return;
         }
+        // A picture added to or removed from the shared wallpaper folder (a phone app sent one): rebuild, so
+        // the rotation plays the new set and starts from the new picture.
+        if (wallpaperFolder != null && !wallpaperFolderKey.equals(
+                WallpaperRotation.collectionKey(WallpaperRotation.images(wallpaperFolder)))) {
+            Log.i(TAG, "wallpaper folder changed, rebuilding Home");
+            recreate();
+            return;
+        }
         restartIdleClock();
         promptsPaused = false;
         if (grid.getAdapter() == null) grid.setAdapter(adapter);   // dropped by onTrimMemory
@@ -1133,6 +1156,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
         if (openLiveTvAfterBoot()) return;
         updateGreeting();
+        updatePrayerLine();
         updatePanel();
         // Back from an app opened from its tile, focus is still on that tile, so the cinematic "Last opened" line kept
         // the time from before this launch ("2 days ago" right after opening it). Refresh it.
@@ -2748,6 +2772,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         } else {
             handler.postDelayed(clockCheck, 1_000L);
         }
+    }
+
+    /** "Now Dhuhr 12:04 PM · Next Asr 4:21 PM, in 1 h 10 min" under the clock. */
+    private void updatePrayerLine() {
+        if (prayerConfig == null || !prayerConfig.prayerTimes) return;
+        PrayerUi.Day day = PrayerUi.today(prayerConfig);
+        if (day != null) prayerLine.setText(PrayerUi.homeLine(this, day));
     }
 
     private void updateGreeting() {

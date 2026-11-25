@@ -135,7 +135,7 @@ final class ClockScene {
             // Start on the picture Home is showing. WallpaperPlayer records it under the same
             // preferences and the screensaver runs in the same process, so this is just a read.
             rotation = new ArrayList<>(cfg.wallpapers);
-            String shown = ctx.getSharedPreferences("wallpaper_rotation", Context.MODE_PRIVATE)
+            String shown = ctx.getSharedPreferences(WallpaperPlayer.PREFERENCES, Context.MODE_PRIVATE)
                     .getString("image", "");
             File current = WallpaperRotation.find(rotation, shown);
             wallpaperFile = current != null ? current : rotation.get(0);

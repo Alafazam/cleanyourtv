@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A folder with a play mark: photos, music and videos from a USB stick (banner_media). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp" android:height="20dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.5" android:strokeLineJoin="round"
+        android:pathData="M3,6.5C3,5.67 3.67,5 4.5,5L9.2,5L11,7L19.5,7C20.33,7 21,7.67 21,8.5L21,17.5C21,18.33 20.33,19 19.5,19L4.5,19C3.67,19 3,18.33 3,17.5Z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M10,10.2L10,15.8L14.9,13Z" />
+</vector>

@@ -31,6 +31,9 @@ import java.util.concurrent.Executors;
 
 /** Displays and rotates a theme's local wallpaper images while Home is visible. */
 final class WallpaperPlayer {
+    private static final String TAG = "TvHome.Wallpaper";
+    /** Shared preferences with the rotation's state: "collection", "image" (the picture on screen) and "changed". */
+    static final String PREFERENCES = "wallpaper_rotation";
     private final FrameLayout root;
     private final ImageView image;
     private final int backgroundColor;
@@ -73,16 +76,24 @@ final class WallpaperPlayer {
         // The dim is painted into the picture (decode), so no full-screen shade layer is drawn on every frame.
         dimColor = config.wallpaperDim > 0 ? (config.wallpaperDim * 255 / 100) << 24 : 0;
         order = config.wallpaperOrder;
-        preferences = context.getSharedPreferences("wallpaper_rotation", Context.MODE_PRIVATE);
+        preferences = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
         moods = config.wallpaperMoods;
         latitude = moods.isEmpty() ? "" : context.getString(R.string.latitude);
         longitude = moods.isEmpty() ? "" : context.getString(R.string.longitude);
         // Playback state belongs to one collection. Changing the collection starts from its first
-        // picture instead of resuming a filename that belonged to the previous one.
-        String collection = collectionKey(files);
-        if (!collection.equals(preferences.getString("collection", ""))) {
-            preferences.edit().putString("collection", collection)
-                    .remove("image").remove("changed").apply();
+        // picture instead of resuming a filename that belonged to the previous one, or from the newest
+        // picture added to it (a wallpaper folder a phone app fills), shown for a full interval.
+        String collection = WallpaperRotation.collectionKey(files);
+        String previousCollection = preferences.getString("collection", "");
+        if (!collection.equals(previousCollection)) {
+            File added = previousCollection.isEmpty() ? null : WallpaperRotation.newestAdded(files, previousCollection);
+            SharedPreferences.Editor edit = preferences.edit().putString("collection", collection)
+                    .remove("image").remove("changed");
+            if (added != null) {
+                edit.putString("image", added.getName()).putLong("changed", System.currentTimeMillis());
+                Log.i(TAG, "wallpaper collection changed, newest added: " + added.getName());
+            }
+            edit.apply();
         }
         DisplayMetrics metrics = context.getResources().getDisplayMetrics();
         width = metrics.widthPixels;
@@ -190,7 +201,7 @@ final class WallpaperPlayer {
                 }
                 if (bitmap == null) {
                     files.remove(next);
-                    Log.w("TvHome.Wallpaper", "Skipping unreadable image: " + next.getName());
+                    Log.w(TAG, "Skipping unreadable image: " + next.getName());
                     update();
                     return;
                 }
@@ -274,13 +285,6 @@ final class WallpaperPlayer {
             caption.setText(name);
             caption.animate().alpha(1f).setDuration(350).start();
         }).start();
-    }
-
-    /** Names plus sizes: enough to notice a different collection without hashing every image. */
-    private static String collectionKey(List<File> images) {
-        StringBuilder key = new StringBuilder();
-        for (File file : images) key.append(file.getName()).append(':').append(file.length()).append(';');
-        return key.toString();
     }
 
     /** Puts a picture on screen and releases the previous one after a frame has drawn the new one. */

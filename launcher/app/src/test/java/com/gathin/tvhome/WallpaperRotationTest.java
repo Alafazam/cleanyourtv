@@ -42,6 +42,36 @@ public class WallpaperRotationTest {
     }
 
     @Test
+    public void newestAddedIsTheNewestPictureNotInThePreviousCollection() throws IOException {
+        File dir = Files.createTempDirectory("walls").toFile();
+        File old = touch(dir, "01-old.jpg", 10);
+        String before = WallpaperRotation.collectionKey(WallpaperRotation.images(dir));
+        File a = touch(dir, "02-a.jpg", 10);
+        File b = touch(dir, "00-b.jpg", 10);
+        assertTrue(old.setLastModified(3_000_000L));
+        assertTrue(a.setLastModified(1_000_000L));
+        assertTrue(b.setLastModified(2_000_000L));
+        List<File> after = WallpaperRotation.images(dir);
+        // The newest new one, even when it sorts first by name and an older picture is newer by time.
+        assertEquals("00-b.jpg", WallpaperRotation.newestAdded(after, before).getName());
+        // Nothing new: only a removal, or the same collection.
+        assertNull(WallpaperRotation.newestAdded(Collections.singletonList(old), before));
+        assertNull(WallpaperRotation.newestAdded(after, WallpaperRotation.collectionKey(after)));
+    }
+
+    @Test
+    public void collectionKeyChangesWithNameOrSize() throws IOException {
+        File dir = Files.createTempDirectory("walls").toFile();
+        File one = touch(dir, "one.jpg", 10);
+        String key = WallpaperRotation.collectionKey(WallpaperRotation.images(dir));
+        assertEquals("one.jpg:10;", key);
+        touch(dir, "one.jpg", 11);
+        assertNotEquals(key, WallpaperRotation.collectionKey(WallpaperRotation.images(dir)));
+        assertTrue(one.delete());
+        assertEquals("", WallpaperRotation.collectionKey(WallpaperRotation.images(dir)));
+    }
+
+    @Test
     public void pickAvoidsThePreviousPictureWhenThereIsAnother() {
         List<File> images = Arrays.asList(new File("a.jpg"), new File("b.jpg"));
         Random random = new Random(1);
