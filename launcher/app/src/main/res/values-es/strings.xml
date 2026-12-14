@@ -32,4 +32,17 @@
     <string name="on">Sí</string>
     <string name="off">No</string>
     <string name="enable">Activar</string>
+    <string name="prayer_times_title">Horarios de oración</string>
+    <string name="prayer_now">Ahora %1$s %2$s</string>
+    <string name="prayer_next">Siguiente %1$s %2$s, %3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">en %1$d min</string>
+    <string name="prayer_in_hours">en %1$d h</string>
+    <string name="prayer_in_hours_minutes">en %1$d h %2$d min</string>
+    <string name="prayer_angles_same">Fajr e Isha %1$d°</string>
+    <string name="prayer_angles">Fajr %1$d°, Isha %2$d°</string>
+    <string name="prayer_asr_hanafi">Asr hanafí</string>
+    <string name="prayer_asr_shafii">Asr shafií</string>
+    <string name="prayer_calculated">calculado en este televisor</string>
+    <string name="prayer_hijri">%1$s H</string>
 </resources>

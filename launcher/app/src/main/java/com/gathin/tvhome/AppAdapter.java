@@ -54,7 +54,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
     }
 
     static final class Entry {
-        static final int APP = 0, HOME_SETTINGS = 1, CARD = 2;
+        static final int APP = 0, HOME_SETTINGS = 1, CARD = 2, PRAYER = 3;
 
         final int kind;
         final String label;
@@ -118,6 +118,8 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
     private final boolean animations;
     private final boolean advancedEffects;
     private final boolean showHomeSettings;
+    /** Shows the Prayer Times tile when prayer times are on (config.xml prayer_times). */
+    private final boolean showPrayerTile;
     /** Calmer motion for weak GPUs (config.xml, reduced_motion): no overshoot, shorter fades. */
     private final boolean reducedMotion;
     private final List<Entry> items = new ArrayList<>();
@@ -131,6 +133,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
         this.animations = cfg.animations;
         this.advancedEffects = cfg.animations && cfg.advancedEffects;
         this.showHomeSettings = cfg.showHomeSettingsShortcut;
+        this.showPrayerTile = cfg.prayerTimes;
         this.reducedMotion = cfg.reducedMotion;
         // Tiles keep their identity across reload(), so a focused tile stays on its app instead of
         // its view being rebound to whatever app now sits in that slot.
@@ -183,6 +186,12 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
             fresh.add(new Entry(Entry.HOME_SETTINGS, ctx.getString(R.string.home_settings),
                     new ComponentName(ctx, HomeSettingsActivity.class), null,
                     ctx.getDrawable(R.drawable.ic_home_settings), null, 0));
+        }
+        // Prayer Times tile at the end of the grid, when prayer times are on: today's six times, full screen.
+        if (showPrayerTile) {
+            fresh.add(new Entry(Entry.PRAYER, ctx.getString(R.string.prayer_times_title),
+                    new ComponentName(ctx, PrayerTimesActivity.class), null,
+                    ctx.getDrawable(R.drawable.ic_prayer_isha), null, 0));
         }
         items.clear();
         items.addAll(fresh);
@@ -268,6 +277,10 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
         if (e.kind == Entry.HOME_SETTINGS) {
             ctx.startActivity(new Intent(ctx, HomeSettingsActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            return;
+        }
+        if (e.kind == Entry.PRAYER) {
+            ctx.startActivity(new Intent(ctx, PrayerTimesActivity.class));
             return;
         }
         Intent i = new Intent(Intent.ACTION_MAIN)

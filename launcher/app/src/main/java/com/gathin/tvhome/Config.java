@@ -56,6 +56,12 @@ final class Config {
     final int backgroundColor;
     /** Time-of-day backdrop, 0 to 100 (config.xml, sky_intensity); 0 keeps the plain background. */
     final int skyIntensity;
+    /** Prayer times on Home, the Prayer Times tile and (with {@link #dreamPrayer}) the screensaver. */
+    final boolean prayerTimes;
+    /** Where and how prayer times are calculated; null when {@link #prayerTimes} is off or the place is unset. */
+    final PrayerTimes.Place prayerPlace;
+    final int hijriOffsetDays;
+    final boolean dreamPrayer;
     /** Full-screen picture behind the launcher, or null for the plain colour. */
     final File wallpaper;
     /** Whether the overlay file was present and parsed. */
@@ -66,7 +72,8 @@ final class Config {
                    int columns, int rowsBelowDock, boolean animations, boolean advancedEffects,
                    boolean shamsiDate, boolean moduleCards, boolean reducedMotion, String vpnApp,
                    boolean showHomeSettingsShortcut, int backgroundColor, int skyIntensity,
-                   File wallpaper, boolean overlayApplied) {
+                   File wallpaper, PrayerTimes.Place prayerPlace, int hijriOffsetDays, boolean dreamPrayer,
+                   boolean overlayApplied) {
         this.dockApps = Collections.unmodifiableList(dockApps);
         this.hiddenApps = Collections.unmodifiableList(hiddenApps);
         this.liveTvPackage = liveTvPackage;
@@ -85,6 +92,10 @@ final class Config {
         this.showHomeSettingsShortcut = showHomeSettingsShortcut;
         this.backgroundColor = backgroundColor;
         this.skyIntensity = skyIntensity;
+        this.prayerPlace = prayerPlace;
+        this.prayerTimes = prayerPlace != null;
+        this.hijriOffsetDays = hijriOffsetDays;
+        this.dreamPrayer = dreamPrayer && prayerPlace != null;
         this.wallpaper = wallpaper;
         this.overlayApplied = overlayApplied;
     }
@@ -114,6 +125,16 @@ final class Config {
         boolean homeSettings = res.getBoolean(R.bool.show_home_settings_shortcut);
         int background = 0xFF000000;
         int skyIntensity = res.getInteger(R.integer.sky_intensity);
+        boolean prayer = res.getBoolean(R.bool.prayer_times);
+        String prayerCity = res.getString(R.string.prayer_city).trim();
+        String prayerLat = res.getString(R.string.prayer_latitude).trim();
+        String prayerLon = res.getString(R.string.prayer_longitude).trim();
+        String prayerZone = res.getString(R.string.prayer_timezone).trim();
+        int fajrAngle = res.getInteger(R.integer.prayer_fajr_angle);
+        int ishaAngle = res.getInteger(R.integer.prayer_isha_angle);
+        int asrFactor = res.getInteger(R.integer.prayer_asr_factor);
+        int hijriOffset = res.getInteger(R.integer.hijri_offset_days);
+        boolean dreamPrayer = res.getBoolean(R.bool.dream_prayer);
         boolean applied = false;
 
         File dir = dir(ctx);
@@ -139,6 +160,16 @@ final class Config {
             homeSettings = bool(json, "show_home_settings_shortcut", homeSettings);
             background = color(json, "background_color", background);
             skyIntensity = integer(json, "sky_intensity", skyIntensity, 0, 100);
+            prayer = bool(json, "prayer_times", prayer);
+            prayerCity = string(json, "prayer_city", prayerCity);
+            prayerLat = string(json, "prayer_latitude", prayerLat);
+            prayerLon = string(json, "prayer_longitude", prayerLon);
+            prayerZone = string(json, "prayer_timezone", prayerZone);
+            fajrAngle = integer(json, "prayer_fajr_angle", fajrAngle, 10, 25);
+            ishaAngle = integer(json, "prayer_isha_angle", ishaAngle, 10, 25);
+            asrFactor = integer(json, "prayer_asr_factor", asrFactor, 1, 2);
+            hijriOffset = integer(json, "hijri_offset_days", hijriOffset, -3, 3);
+            dreamPrayer = bool(json, "dream_prayer", dreamPrayer);
         }
         // A theme push or reset invalidates choices made on the TV. On first use, remember the
         // current theme without clearing choices from an older launcher version.
@@ -156,7 +187,9 @@ final class Config {
         return new Config(dock, hidden, liveTv, liveTvAction, panelService, panelAction, inputAction,
                 Math.max(1, columns), Math.max(0, rowsBelow), animations, advancedEffects,
                 shamsi, moduleCards, reducedMotion, vpn, homeSettings, background,
-                Math.max(0, Math.min(100, skyIntensity)), wallpaper, applied);
+                Math.max(0, Math.min(100, skyIntensity)), wallpaper,
+                prayer ? PrayerTimes.Place.parse(prayerCity, prayerLat, prayerLon, prayerZone, fajrAngle, ishaAngle, asrFactor) : null,
+                hijriOffset, dreamPrayer, applied);
     }
 
     private static void syncThemeChoices(SharedPreferences choices, File dir, File config) {

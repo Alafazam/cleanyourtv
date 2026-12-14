@@ -58,4 +58,17 @@
     <string name="on">Вкл.</string>
     <string name="off">Выкл.</string>
     <string name="enable">Включить</string>
+    <string name="prayer_times_title">Время намаза</string>
+    <string name="prayer_now">Сейчас %1$s %2$s</string>
+    <string name="prayer_next">Далее %1$s %2$s, %3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">через %1$d мин</string>
+    <string name="prayer_in_hours">через %1$d ч</string>
+    <string name="prayer_in_hours_minutes">через %1$d ч %2$d мин</string>
+    <string name="prayer_angles_same">Fajr и Isha %1$d°</string>
+    <string name="prayer_angles">Fajr %1$d°, Isha %2$d°</string>
+    <string name="prayer_asr_hanafi">Asr (ханафитский)</string>
+    <string name="prayer_asr_shafii">Asr (шафиитский)</string>
+    <string name="prayer_calculated">рассчитано на этом телевизоре</string>
+    <string name="prayer_hijri">%1$s г. х.</string>
 </resources>

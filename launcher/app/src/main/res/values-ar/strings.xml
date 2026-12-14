@@ -58,4 +58,17 @@
     <string name="on">تشغيل</string>
     <string name="off">إيقاف</string>
     <string name="enable">تفعيل</string>
+    <string name="prayer_times_title">مواقيت الصلاة</string>
+    <string name="prayer_now">الآن %1$s %2$s</string>
+    <string name="prayer_next">التالي %1$s %2$s، %3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">بعد %1$d د</string>
+    <string name="prayer_in_hours">بعد %1$d س</string>
+    <string name="prayer_in_hours_minutes">بعد %1$d س %2$d د</string>
+    <string name="prayer_angles_same">الفجر والعشاء %1$d°</string>
+    <string name="prayer_angles">الفجر %1$d°، العشاء %2$d°</string>
+    <string name="prayer_asr_hanafi">العصر حنفي</string>
+    <string name="prayer_asr_shafii">العصر شافعي</string>
+    <string name="prayer_calculated">محسوبة على هذا التلفاز</string>
+    <string name="prayer_hijri">%1$s هـ</string>
 </resources>

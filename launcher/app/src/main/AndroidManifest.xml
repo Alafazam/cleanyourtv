@@ -64,6 +64,12 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:screenOrientation="landscape" />
+        <!-- Prayer Times, opened only from the launcher's own Prayer Times tile (config.xml prayer_times). -->
+        <activity
+            android:name=".PrayerTimesActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.TvHome" />
         <activity
             android:name=".HomeSettingsActivity"
             android:exported="false"

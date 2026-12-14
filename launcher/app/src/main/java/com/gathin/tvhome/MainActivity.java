@@ -98,6 +98,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private boolean animations;
     private boolean advancedEffects;
     private TextView greeting;
+    /** Current and next prayer under the clock (config.xml prayer_times); prayerConfig's place is null when off. */
+    private TextView prayerLine;
+    private Config prayerConfig;
     private View btnInputs;
     private TextView btnWifi;
     private TextView shamsiDate;
@@ -185,6 +188,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         @Override
         public void run() {
             updateGreeting();
+            updatePrayerLine();
             updateWifiLabel();
             sky.update();
             handler.postDelayed(this, MINUTE_MS);
@@ -211,6 +215,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         root = findViewById(R.id.root);
         root.setBackgroundColor(cfg.backgroundColor);
         if (cfg.wallpaper != null) showWallpaper(cfg.wallpaper);
+        prayerConfig = cfg;
+        prayerLine = findViewById(R.id.prayerLine);
+        prayerLine.setVisibility(cfg.prayerTimes ? View.VISIBLE : View.GONE);
         sky = findViewById(R.id.sky);
         sky.setIntensity(cfg.skyIntensity);
         glass = findViewById(R.id.glass);
@@ -432,6 +439,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
         rebuildOnResume = false;
         updateGreeting();
+        updatePrayerLine();
         updateWifiLabel();
         updateInputsButton();
         sky.update();
@@ -809,6 +817,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     }
 
     // ---- top bar ---------------------------------------------------------------------------------
+
+    /** "Now Dhuhr 12:04 PM · Next Asr 4:21 PM, in 1 h 10 min" under the clock, when prayer times are on. */
+    private void updatePrayerLine() {
+        PrayerUi.Day day = PrayerUi.today(prayerConfig);
+        if (day != null) prayerLine.setText(PrayerUi.homeLine(this, day));
+    }
 
     private void updateGreeting() {
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);

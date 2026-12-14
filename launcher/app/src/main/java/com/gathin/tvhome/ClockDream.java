@@ -6,13 +6,16 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.service.dreams.DreamService;
+import android.util.TypedValue;
 import android.view.View;
+import android.widget.TextView;
 
 import java.util.Random;
 
 /**
  * Screensaver: the launcher's thin clock and date on black, over a slow ambient glow.
  * Every minute the clock drifts to a new spot and the glow shifts colour, so nothing burns in.
+ * With prayer times on (config.xml prayer_times, dream_prayer), today's prayer view drifts with the clock.
  * No network, no images: cheap enough for a 1 GB TV.
  */
 public class ClockDream extends DreamService {
@@ -27,10 +30,16 @@ public class ClockDream extends DreamService {
     private GradientDrawable glow;
     private int colorIndex;
     private int glowColor;
+    /** The clock is drawn smaller above the prayer view, so the clock and six cards fit on screen together. */
+    private static final float CLOCK_SP_WITH_PRAYER = 76f;
+    /** Prayer view under the clock: set in onAttachedToWindow when dream_prayer is on, else null. */
+    private View prayerPanel;
+    private Config prayerConfig;
 
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
+            bindPrayer();
             moveClock();
             shiftGlow();
             handler.postDelayed(this, MOVE_MS);
@@ -54,6 +63,16 @@ public class ClockDream extends DreamService {
                 glow.setGradientRadius((r - l) * 0.55f));
         colorIndex = random.nextInt(PALETTE.length);
         setGlow(PALETTE[colorIndex]);
+
+        Config cfg = Config.load(this);
+        if (cfg.dreamPrayer) {
+            prayerConfig = cfg;
+            prayerPanel = findViewById(R.id.prayerPanel);
+            prayerPanel.setVisibility(View.VISIBLE);
+            ((TextView) findViewById(R.id.dreamClock)).setTextSize(TypedValue.COMPLEX_UNIT_SP, CLOCK_SP_WITH_PRAYER);
+            findViewById(R.id.dreamDate).setVisibility(View.GONE);   // the prayer view shows the date and Hijri date
+            bindPrayer();
+        }
     }
 
     @Override
@@ -77,6 +96,12 @@ public class ClockDream extends DreamService {
     public void onDetachedFromWindow() {
         handler.removeCallbacks(tick);
         super.onDetachedFromWindow();
+    }
+
+    private void bindPrayer() {
+        if (prayerPanel == null) return;
+        PrayerUi.Day day = PrayerUi.today(prayerConfig);
+        if (day != null) PrayerUi.bindPanel(prayerPanel, day);
     }
 
     private void moveClock() {

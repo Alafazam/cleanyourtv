@@ -43,6 +43,12 @@ is ignored, and a file that doesn't parse is ignored as a whole, so a theme can 
 | `background_color` | `#RRGGBB` | Colour behind everything; black by default |
 | `sky_intensity` | 0 to 100 | Time-of-day backdrop: a dark gradient that follows the clock, 0 hides it (default) |
 | `wallpaper` | bool | Show `wallpaper.jpg` from the theme folder (`true`), or ignore it (`false`) |
+| `prayer_times` | bool | Prayer times calculated on the TV (no network): the current and next prayer on Home, a Prayer Times tile, and the day in the Clock screensaver. Off by default; needs a latitude and longitude |
+| `prayer_city`, `prayer_latitude`, `prayer_longitude`, `prayer_timezone` | string | The place, e.g. `"Bengaluru"`, `"12.9716"`, `"77.5946"`, `"Asia/Kolkata"`; an empty time zone uses the TV's |
+| `prayer_fajr_angle`, `prayer_isha_angle` | 10 to 25 | Sun angle below the horizon for Fajr and Isha: 18/18 Karachi, 18/17 Muslim World League, 15/15 ISNA |
+| `prayer_asr_factor` | 1 or 2 | Asr shadow length: 1 Shafi'i, Maliki, Hanbali; 2 Hanafi |
+| `hijri_offset_days` | -3 to 3 | Days added to the Hijri date (Umm al-Qura) for local moon sighting |
+| `dream_prayer` | bool | With prayer times on, the prayer view under the clock in the Clock screensaver (default `true`) |
 
 ## Wallpapers
 

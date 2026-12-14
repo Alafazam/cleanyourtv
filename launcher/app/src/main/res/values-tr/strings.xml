@@ -58,4 +58,17 @@
     <string name="on">Açık</string>
     <string name="off">Kapalı</string>
     <string name="enable">Etkinleştir</string>
+    <string name="prayer_times_title">Namaz vakitleri</string>
+    <string name="prayer_now">Şimdi %1$s %2$s</string>
+    <string name="prayer_next">Sonraki %1$s %2$s, %3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">%1$d dk sonra</string>
+    <string name="prayer_in_hours">%1$d sa sonra</string>
+    <string name="prayer_in_hours_minutes">%1$d sa %2$d dk sonra</string>
+    <string name="prayer_angles_same">Fajr ve Isha %1$d°</string>
+    <string name="prayer_angles">Fajr %1$d°, Isha %2$d°</string>
+    <string name="prayer_asr_hanafi">Asr (Hanefi)</string>
+    <string name="prayer_asr_shafii">Asr (Şafii)</string>
+    <string name="prayer_calculated">bu televizyonda hesaplandı</string>
+    <string name="prayer_hijri">%1$s H.</string>
 </resources>

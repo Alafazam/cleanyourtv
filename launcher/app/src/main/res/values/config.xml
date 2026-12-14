@@ -90,4 +90,25 @@
          sets its opacity. Around 60 reads clearly without hiding a wallpaper. Can also be set with
          "sky_intensity": 60 in a theme's config.json. -->
     <integer name="sky_intensity">0</integer>
+
+    <!-- Prayer times, calculated on the TV with no network: the current and next prayer on Home, a Prayer Times
+         tile with the day's six times, and the day in the Clock screensaver. Off by default. To turn it on, set
+         prayer_times to true and the place below, here or in a theme's config.json ("prayer_times": true,
+         "prayer_latitude": "12.9716", ...). An empty or invalid latitude or longitude keeps it off. -->
+    <bool name="prayer_times">false</bool>
+    <string name="prayer_city" translatable="false"></string>
+    <string name="prayer_latitude" translatable="false"></string>
+    <string name="prayer_longitude" translatable="false"></string>
+    <!-- Time zone such as Asia/Kolkata; empty uses the TV's own. -->
+    <string name="prayer_timezone" translatable="false"></string>
+    <!-- Sun angle below the horizon for Fajr and Isha: 18 and 18 is the Karachi method; 18 and 17 Muslim World
+         League; 15 and 15 ISNA. -->
+    <integer name="prayer_fajr_angle">18</integer>
+    <integer name="prayer_isha_angle">18</integer>
+    <!-- Asr shadow length: 1 Shafi'i, Maliki, Hanbali; 2 Hanafi. -->
+    <integer name="prayer_asr_factor">1</integer>
+    <!-- Days added to the Hijri date (Umm al-Qura) to match local moon sighting, e.g. -1. -->
+    <integer name="hijri_offset_days">0</integer>
+    <!-- With prayer times on, show them under the clock in the Clock screensaver. -->
+    <bool name="dream_prayer">true</bool>
 </resources>

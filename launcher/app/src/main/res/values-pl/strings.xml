@@ -58,4 +58,17 @@
     <string name="on">Wł.</string>
     <string name="off">Wył.</string>
     <string name="enable">Włącz</string>
+    <string name="prayer_times_title">Godziny modlitw</string>
+    <string name="prayer_now">Teraz %1$s %2$s</string>
+    <string name="prayer_next">Następna %1$s %2$s, %3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">za %1$d min</string>
+    <string name="prayer_in_hours">za %1$d godz.</string>
+    <string name="prayer_in_hours_minutes">za %1$d godz. %2$d min</string>
+    <string name="prayer_angles_same">Fajr i Isha %1$d°</string>
+    <string name="prayer_angles">Fajr %1$d°, Isha %2$d°</string>
+    <string name="prayer_asr_hanafi">Asr hanaficki</string>
+    <string name="prayer_asr_shafii">Asr szafiicki</string>
+    <string name="prayer_calculated">obliczone na tym telewizorze</string>
+    <string name="prayer_hijri">%1$s AH</string>
 </resources>

@@ -68,5 +68,14 @@
             android:fontVariationSettings="'wght' 400"
             android:letterSpacing="0.14"
             android:textAllCaps="true" />
+
+        <!-- Today's prayer times under the clock (config.xml prayer_times and dream_prayer); drifts with it. -->
+        <include
+            layout="@layout/prayer_panel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right"
+            android:layout_marginTop="22dp"
+            android:visibility="gone" />
     </LinearLayout>
 </FrameLayout>

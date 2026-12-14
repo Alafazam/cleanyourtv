@@ -33,4 +33,17 @@
     <string name="on">เปิด</string>
     <string name="off">ปิด</string>
     <string name="enable">เปิดใช้งาน</string>
+    <string name="prayer_times_title">เวลาละหมาด</string>
+    <string name="prayer_now">ตอนนี้ %1$s %2$s</string>
+    <string name="prayer_next">ถัดไป %1$s %2$s, %3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">อีก %1$d นาที</string>
+    <string name="prayer_in_hours">อีก %1$d ชม.</string>
+    <string name="prayer_in_hours_minutes">อีก %1$d ชม. %2$d นาที</string>
+    <string name="prayer_angles_same">Fajr และ Isha %1$d°</string>
+    <string name="prayer_angles">Fajr %1$d°, Isha %2$d°</string>
+    <string name="prayer_asr_hanafi">Asr แบบฮานาฟี</string>
+    <string name="prayer_asr_shafii">Asr แบบชาฟิอี</string>
+    <string name="prayer_calculated">คำนวณบนทีวีเครื่องนี้</string>
+    <string name="prayer_hijri">%1$s ฮ.ศ.</string>
 </resources>

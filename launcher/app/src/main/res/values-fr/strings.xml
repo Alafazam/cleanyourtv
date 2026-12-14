@@ -58,4 +58,17 @@
     <string name="on">Activé</string>
     <string name="off">Désactivé</string>
     <string name="enable">Activer</string>
+    <string name="prayer_times_title">Heures de prière</string>
+    <string name="prayer_now">Maintenant %1$s %2$s</string>
+    <string name="prayer_next">Prochaine %1$s %2$s, %3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">dans %1$d min</string>
+    <string name="prayer_in_hours">dans %1$d h</string>
+    <string name="prayer_in_hours_minutes">dans %1$d h %2$d min</string>
+    <string name="prayer_angles_same">Fajr et Isha %1$d°</string>
+    <string name="prayer_angles">Fajr %1$d°, Isha %2$d°</string>
+    <string name="prayer_asr_hanafi">Asr hanafite</string>
+    <string name="prayer_asr_shafii">Asr chaféite</string>
+    <string name="prayer_calculated">calculé sur ce téléviseur</string>
+    <string name="prayer_hijri">%1$s H</string>
 </resources>

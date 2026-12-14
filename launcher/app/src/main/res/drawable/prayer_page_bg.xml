@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background of the Prayer Times page: a deep green glow fading to black, like the next prayer's card. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="90%p"
+        android:centerX="0.15"
+        android:centerY="0.2"
+        android:startColor="#FF0E3B27"
+        android:endColor="#FF000000" />
+</shape>

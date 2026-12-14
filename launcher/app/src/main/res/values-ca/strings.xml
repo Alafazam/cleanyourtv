@@ -31,4 +31,17 @@
     <string name="on">Activat</string>
     <string name="off">Desactivat</string>
     <string name="enable">Activa</string>
+    <string name="prayer_times_title">Horaris de pregària</string>
+    <string name="prayer_now">Ara %1$s %2$s</string>
+    <string name="prayer_next">Següent %1$s %2$s, %3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">d\'aquí a %1$d min</string>
+    <string name="prayer_in_hours">d\'aquí a %1$d h</string>
+    <string name="prayer_in_hours_minutes">d\'aquí a %1$d h %2$d min</string>
+    <string name="prayer_angles_same">Fajr i Isha %1$d°</string>
+    <string name="prayer_angles">Fajr %1$d°, Isha %2$d°</string>
+    <string name="prayer_asr_hanafi">Asr hanafita</string>
+    <string name="prayer_asr_shafii">Asr xafiïta</string>
+    <string name="prayer_calculated">calculat en aquest televisor</string>
+    <string name="prayer_hijri">%1$s H</string>
 </resources>

@@ -46,4 +46,17 @@
     <string name="card_state_new">Novo</string>
     <string name="card_state_new_key">Nova chave</string>
     <string name="card_state_new_label">Novo nome</string>
+    <string name="prayer_times_title">Horários de oração</string>
+    <string name="prayer_now">Agora %1$s %2$s</string>
+    <string name="prayer_next">Próxima %1$s %2$s, %3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">em %1$d min</string>
+    <string name="prayer_in_hours">em %1$d h</string>
+    <string name="prayer_in_hours_minutes">em %1$d h %2$d min</string>
+    <string name="prayer_angles_same">Fajr e Isha %1$d°</string>
+    <string name="prayer_angles">Fajr %1$d°, Isha %2$d°</string>
+    <string name="prayer_asr_hanafi">Asr hanafita</string>
+    <string name="prayer_asr_shafii">Asr xafiita</string>
+    <string name="prayer_calculated">calculado nesta TV</string>
+    <string name="prayer_hijri">%1$s AH</string>
 </resources>

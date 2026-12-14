@@ -34,4 +34,17 @@
     <string name="cant_open">无法打开 %1$s</string>
     <string name="date_format">M月d日 EEEE</string>
     <string name="dream_name">时钟</string>
+    <string name="prayer_times_title">礼拜时间</string>
+    <string name="prayer_now">当前 %1$s %2$s</string>
+    <string name="prayer_next">下一个 %1$s %2$s，%3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">%1$d 分钟后</string>
+    <string name="prayer_in_hours">%1$d 小时后</string>
+    <string name="prayer_in_hours_minutes">%1$d 小时 %2$d 分钟后</string>
+    <string name="prayer_angles_same">Fajr 和 Isha %1$d°</string>
+    <string name="prayer_angles">Fajr %1$d°，Isha %2$d°</string>
+    <string name="prayer_asr_hanafi">哈乃斐派 Asr</string>
+    <string name="prayer_asr_shafii">沙斐仪派 Asr</string>
+    <string name="prayer_calculated">在本电视上计算</string>
+    <string name="prayer_hijri">伊斯兰历 %1$s</string>
 </resources>

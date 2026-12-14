@@ -46,4 +46,17 @@
     <string name="card_state_new">חדש</string>
     <string name="card_state_new_key">מפתח חדש</string>
     <string name="card_state_new_label">שם חדש</string>
+    <string name="prayer_times_title">זמני תפילה</string>
+    <string name="prayer_now">עכשיו %1$s %2$s</string>
+    <string name="prayer_next">הבא %1$s %2$s, %3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">בעוד %1$d דק׳</string>
+    <string name="prayer_in_hours">בעוד %1$d שע׳</string>
+    <string name="prayer_in_hours_minutes">בעוד %1$d שע׳ %2$d דק׳</string>
+    <string name="prayer_angles_same">Fajr ו-Isha %1$d°</string>
+    <string name="prayer_angles">Fajr %1$d°, Isha %2$d°</string>
+    <string name="prayer_asr_hanafi">Asr חנפי</string>
+    <string name="prayer_asr_shafii">Asr שאפעי</string>
+    <string name="prayer_calculated">חושב בטלוויזיה הזו</string>
+    <string name="prayer_hijri">%1$s להג׳רה</string>
 </resources>

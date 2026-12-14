@@ -39,4 +39,17 @@
     <string name="on">Uklj.</string>
     <string name="off">Isklj.</string>
     <string name="enable">Uključi</string>
+    <string name="prayer_times_title">Vreme namaza</string>
+    <string name="prayer_now">Sada %1$s %2$s</string>
+    <string name="prayer_next">Sledeći %1$s %2$s, %3$s</string>
+    <string name="prayer_headline">%1$s %2$s</string>
+    <string name="prayer_in_minutes">za %1$d min</string>
+    <string name="prayer_in_hours">za %1$d h</string>
+    <string name="prayer_in_hours_minutes">za %1$d h %2$d min</string>
+    <string name="prayer_angles_same">Fajr i Isha %1$d°</string>
+    <string name="prayer_angles">Fajr %1$d°, Isha %2$d°</string>
+    <string name="prayer_asr_hanafi">Asr (hanefijski)</string>
+    <string name="prayer_asr_shafii">Asr (šafijski)</string>
+    <string name="prayer_calculated">izračunato na ovom TV-u</string>
+    <string name="prayer_hijri">%1$s po H.</string>
 </resources>
